@@ -1,0 +1,275 @@
+/* =========================================
+   CORE VARIABLES & RESET
+   Theme: Modern Blue Professional
+   ========================================= */
+:root {
+  /* Color Palette */
+  --bg-deep: #0D1B2A;       /* Background-ka Card-ka / Footer */
+  --bg-main: #1B263B;       /* Background-ka Weyn ee Bogga */
+  --text-light: #E0FBFC;    /* Qoraalka iyo Card-yada iftiimaya */
+  --accent-muted: #415A77;  /* Ciwaanada iyo Icons-ka */
+  --accent-bright: #48E1FF; /* Electric Blue - Buttons & Glows */
+  
+  /* Cabirrada */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --transition: all 0.3s ease-in-out;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-light);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   NAVIGATION BAR
+   ========================================= */
+.navigation {
+  background-color: var(--bg-deep);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--accent-muted);
+}
+
+.navigation h1 {
+  color: var(--accent-bright);
+  font-size: 1.5rem;
+  cursor: pointer;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: var(--transition);
+}
+
+.navigation h1:hover {
+  text-shadow: 0 0 10px var(--accent-bright);
+  transform: scale(1.05);
+}
+
+.navigation p {
+  color: var(--text-light);
+  opacity: 0.8;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* =========================================
+   GENERAL LAYOUTS (Home, Welcome, NotFound)
+   ========================================= */
+.home, .welcome, .notfound {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.home h1, .welcome h1, .notfound h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  color: var(--text-light);
+  background: linear-gradient(90deg, var(--text-light), var(--accent-bright));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.home h3, .welcome h5 {
+  color: var(--accent-muted);
+  margin-bottom: 2rem;
+  font-weight: 400;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   FORMS (Login & Register) - The Magic Part
+   ========================================= */
+.login, .register {
+  min-height: calc(100vh - 80px); /* Minus nav height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+/* Animated Border Container */
+.login > div, .register > div { 
+  /* This targets the wrapping div inside the component if exists, 
+     otherwise add a className to the form container */
+  position: relative;
+  background: var(--bg-deep);
+  padding: 3rem 2.5rem;
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  z-index: 1;
+  overflow: hidden; /* Keeps the animation inside */
+}
+
+/* The Glowing Moving Border Effect */
+.login > div::before, .register > div::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    transparent, 
+    transparent, 
+    transparent, 
+    var(--accent-bright)
+  );
+  animation: rotate 4s linear infinite;
+  z-index: -2;
+}
+
+.login > div::after, .register > div::after {
+  content: '';
+  position: absolute;
+  inset: 3px; /* Border width */
+  background: var(--bg-deep); /* Inner background */
+  border-radius: calc(var(--radius-lg) - 3px);
+  z-index: -1;
+}
+
+/* Inputs styling */
+input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(27, 38, 59, 0.6); /* --bg-main with opacity */
+  border: 1px solid var(--accent-muted);
+  border-radius: var(--radius-sm);
+  color: var(--text-light);
+  font-size: 1rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+input:focus {
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 10px rgba(72, 225, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+input::placeholder {
+  color: var(--accent-muted);
+  opacity: 0.7;
+}
+
+/* Error Message */
+h4 {
+  color: #ff4d4d; /* Red for errors explicitly */
+  font-size: 0.9rem;
+  background: rgba(255, 77, 77, 0.1);
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid #ff4d4d;
+  width: 100%;
+  text-align: left;
+  animation: shake 0.3s ease-in-out;
+}
+
+/* =========================================
+   BUTTONS (Call to Action)
+   ========================================= */
+button {
+  background: var(--accent-bright);
+  color: var(--bg-deep);
+  border: none;
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(72, 225, 255, 0.3);
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #fff; /* White on hover for max contrast */
+  color: var(--bg-deep);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(72, 225, 255, 0.5);
+}
+
+button:active {
+  transform: translateY(-1px);
+}
+
+/* Home Page specific buttons spacing */
+.home button {
+  margin: 10px;
+  width: 200px;
+}
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (Mobile)
+   ========================================= */
+@media (max-width: 768px) {
+  .home h1, .welcome h1 {
+    font-size: 2.5rem;
+  }
+  
+  .navigation {
+    padding: 1rem;
+  }
+  
+  .login > div, .register > div {
+    padding: 2rem 1.5rem;
+    width: 90%;
+  }
+  
+  .home button {
+    width: 100%;
+    margin: 5px 0;
+  }
+}
